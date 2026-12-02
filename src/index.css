@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-ink font-sans text-white antialiased;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+
+::selection { background: rgba(212, 175, 55, 0.35); }
+
+* { scrollbar-width: thin; scrollbar-color: #3a3a3a transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #333; border-radius: 8px; border: 2px solid #141414; }
+*::-webkit-scrollbar-thumb:hover { background: #4a4a4a; }
+*::-webkit-scrollbar-corner { background: transparent; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-card; }
+  .panel-title { @apply font-display text-lg font-semibold tracking-wide text-white; }
+  .label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-white placeholder:text-[#666]
+      outline-none transition-colors focus:border-gold focus:ring-1 focus:ring-gold/40 disabled:opacity-50;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-panel px-3.5 py-2 text-sm font-medium
+      text-white transition-colors hover:border-gold/60 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-40
+      disabled:hover:border-line disabled:hover:text-white;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gold bg-gold px-4 py-2 text-sm font-semibold
+      text-ink transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-bad/60 bg-bad/10 px-3.5 py-2 text-sm font-medium
+      text-bad transition-colors hover:bg-bad/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .th { @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted; }
+  .td { @apply px-4 py-3 text-sm text-white; }
+}
+
+@layer utilities {
+  .animate-fade-in { animation: fadeIn 0.18s ease-out; }
+  .animate-pop { animation: pop 0.18s ease-out; }
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Spreadsheet */
+.sheet-cell { transition: background-color 0.12s ease, box-shadow 0.12s ease; }
