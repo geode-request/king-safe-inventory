@@ -1,0 +1,24 @@
+appId: com.kingsafe.inventory
+productName: King Safe
+electronVersion: 33.2.0
+directories:
+  output: release
+asar: false
+npmRebuild: false
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+win:
+  icon: public/icon-512.png
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: King-Safe-Setup-${version}.${ext}
+portable:
+  artifactName: King-Safe-Portable-${version}.${ext}
