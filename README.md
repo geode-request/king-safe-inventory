@@ -103,6 +103,8 @@ The app is the same React code wrapped with Capacitor, talking to the **same Sup
 
 Password-reset emails open the website, then you sign in again in the app.
 
+**iPhone / iPad:** open the site in **Safari** → Share button → **Add to Home Screen**. It runs fullscreen with the King Safe icon and the same live sync. (A native `.ipa` needs a Mac with Xcode and a paid Apple Developer account; not set up here.)
+
 ---
 
 ## Inventory Register (spreadsheet) cheat-sheet
