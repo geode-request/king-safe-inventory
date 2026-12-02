@@ -38,8 +38,9 @@ jobs:
         env:
           # Project sites are served from /<repo-name>/ ; user/org sites (<user>.github.io) use "/".
           VITE_BASE_PATH: ${{ endsWith(github.repository, '.github.io') && '/' || format('/{0}/', github.event.repository.name) }}
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Supabase URL + public anon key come from the committed .env.production
+          # (both are public by design). To override them with repository secrets,
+          # add VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY lines here.
 
       # GitHub Pages has no server-side routing: serving index.html as 404.html makes
       # deep links such as /inventory or /admin-login load the SPA.
