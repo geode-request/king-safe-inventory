@@ -1,0 +1,55 @@
+name: Build iOS IPA (unsigned)
+
+# Run manually: Actions tab -> "Build iOS IPA (unsigned)" -> Run workflow.
+# Produces an UNSIGNED .ipa as the "king-safe-ios" artifact. It cannot be installed as-is:
+# re-sign and install it with your own Apple ID via AltStore / Sideloadly / TrollStore,
+# or sign it with a paid Apple Developer certificate in Xcode / Transporter.
+on:
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
+
+      - name: Build web app (served from the app root, not a sub-path)
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /
+          VITE_PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+      - name: Create iOS project and sync web assets
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Archive (no code signing)
+        working-directory: ios/App
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/App.xcarchive" archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Package unsigned IPA
+        working-directory: ios/App
+        run: |
+          mkdir -p Payload
+          cp -R build/App.xcarchive/Products/Applications/App.app Payload/
+          zip -qr King-Safe-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: king-safe-ios
+          path: ios/App/King-Safe-unsigned.ipa
+          if-no-files-found: error

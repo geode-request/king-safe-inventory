@@ -103,7 +103,9 @@ The app is the same React code wrapped with Capacitor, talking to the **same Sup
 
 Password-reset emails open the website, then you sign in again in the app.
 
-**iPhone / iPad:** open the site in **Safari** → Share button → **Add to Home Screen**. It runs fullscreen with the King Safe icon and the same live sync. (A native `.ipa` needs a Mac with Xcode and a paid Apple Developer account; not set up here.)
+**iPhone / iPad:** open the site in **Safari** → Share button → **Add to Home Screen**. It runs fullscreen with the King Safe icon and the same live sync. 
+
+**iOS .ipa:** Actions → **Build iOS IPA (unsigned)** → Run workflow → download the **king-safe-ios** artifact. The IPA is *unsigned*: install it by re-signing with your own Apple ID (AltStore / Sideloadly) or sign it with a paid Apple Developer certificate. TestFlight / App Store distribution needs a paid developer account.
 
 ---
 
