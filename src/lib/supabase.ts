@@ -26,4 +26,9 @@ export function friendlyError(e: unknown): string {
 }
 
 /** Base path used for building absolute redirect URLs (GitHub Pages sub-path aware). */
-export const appBase = () => `${window.location.origin}${import.meta.env.BASE_URL}`.replace(/\/+$/, '/');
+export const appBase = () => {
+  // The Android app runs from https://localhost, so password-reset emails must point at the website.
+  const pub = import.meta.env.VITE_PUBLIC_URL as string | undefined;
+  if (pub) return `${pub.replace(/\/+$/, '')}/`;
+  return `${window.location.origin}${import.meta.env.BASE_URL}`.replace(/\/+$/, '/');
+};

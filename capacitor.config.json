@@ -1,0 +1,7 @@
+{
+  "appId": "com.kingsafe.inventory",
+  "appName": "King Safe",
+  "webDir": "dist",
+  "backgroundColor": "#0B0B0B",
+  "server": { "androidScheme": "https" }
+}

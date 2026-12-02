@@ -47,6 +47,28 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { if (profile) void refresh(); }, [profile, refresh]);
 
+  // Live sync: changes made on any device (website, phone app) arrive here via Supabase Realtime.
+  // Also re-sync when the app/tab returns to the foreground.
+  useEffect(() => {
+    if (!profile) return;
+    let timer: number | undefined;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { void refresh(); }, 600);
+    };
+    const channel = supabase
+      .channel('products-sync')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, schedule)
+      .subscribe();
+    const onVisible = () => { if (document.visibilityState === 'visible') schedule(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      void supabase.removeChannel(channel);
+    };
+  }, [profile, refresh]);
+
   const addProduct = useCallback(async (input: ProductInput) => {
     const { data, error: e } = await supabase.from('products').insert(input).select().single();
     if (e) throw new Error(friendlyError(e));

@@ -90,6 +90,21 @@ GitHub Pages hosts only the static frontend; all data, authentication and accoun
 
 ---
 
+## Android app (synced with the website)
+
+The app is the same React code wrapped with Capacitor, talking to the **same Supabase project**, so accounts, inventory and history are shared. Changes made on one device appear on the others within about a second (Supabase Realtime, migration `003_realtime.sql`), and the app re-syncs whenever it returns to the foreground.
+
+**Option A — install the website (no APK):** open the site in Chrome on Android → ⋮ menu → **Install app** / **Add to Home screen**.
+
+**Option B — real APK, built in the cloud:**
+1. GitHub → **Actions** → **Build Android APK** → **Run workflow**.
+2. When it finishes, open the run and download the **king-safe-android** artifact (a zip containing `app-debug.apk`).
+3. Copy the APK to the phone and open it. Android will ask to allow installs from your browser/files app (a one-time setting). It is a *debug*-signed build, fine for your own devices but not for the Play Store.
+
+Password-reset emails open the website, then you sign in again in the app.
+
+---
+
 ## Inventory Register (spreadsheet) cheat-sheet
 
 | Action | How |
